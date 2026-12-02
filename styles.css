@@ -1,0 +1,99 @@
+:root {
+    /* THESE ARE CHANGEABLE VARIABLES! Have fun :3 */
+
+    /* basic customization, images and colors */
+    --zoom: 100; /* treated as a percentage. use this to help with scaling to match your resolution, especially at high resolutions*/
+    --preferred-font-family: "Motiva Sans"; /* default is Motiva Sans, will fallback to sans-serif if not found */
+    --clock-color: white; /* default is white */
+    --background-gradient-color: rgba(0,0,0,0.85); /*Replace this with rgba(0,0,0,0) if you don't want it.*/
+    --background-gradient-color-lower: var(--background-gradient-color); /*Default is var(--background-gradient-color), here for if you really want it!*/
+    --background-image: url("assets/background.webp"); /* Best to replace file instead of changing the path, unless different format. Crops to match aspect ratio.*/
+    --background-anchor: bottom; /* bottom, center, top - used to define what the background is anchored by if cropped due to mismatch in aspect */
+
+    /* advanced customization, used to toggle, reposition, resize, etc elements */
+    --seconds-display: flex; /* set to "none" for... self explanatory innit. set to flex otherwise*/
+    --clock-padding: 0.25em; /* default is 0.25em */
+    --clock-size: 4rem; /* default is 4rem */
+
+    /* these only apply if --time-format is set to 12*/
+    --inactive-clock-segment-display: none; /* set to "none" for... self explanatory innit. set to block otherwise*/
+    --inactive-clock-segment-color: grey; /* default is grey */
+
+    /* the below are scripting variables, not CSS; they affect how the javascript functions*/
+    --date-format: "ymd"; /* what order to display date in, dmy can be put in any order*/
+    --date-separator: -; /* custom date separator. - or / are the best options but i wont stop you from puttting Supercalifragilisticexpialidocious in there. */
+    --date-append-zeroes: true; /* whether to append 0 for months and days below 10 */
+    --time-format: "12"; /* 12 or 24 hour clock */
+
+}
+
+@font-face {
+    font-family: 'Motiva Sans';
+    src: url('http://cdn.steamcommunity.com/public/shared/fonts/motiva-sans.eot');
+    src: url('http://cdn.steamcommunity.com/public/shared/fonts/motiva-sans.eot?#iefix') format('embedded-opentype'),
+    url('http://cdn.steamcommunity.com/public/shared/fonts/motiva-sans.woff') format('woff'),
+    url('http://cdn.steamcommunity.com/public/shared/fonts/motiva-sans.ttf') format('truetype'),
+    url('http://cdn.steamcommunity.com/public/shared/fonts/motiva-sans.svg#ywftsvg') format('svg');
+    font-weight: normal;
+    font-style: normal;
+}
+
+body {
+    zoom: calc(var(--zoom) / 100);
+    padding: 0px;
+    margin: 0px;
+    font-family: var(--preferred-font-family), sans-serif;
+    display: flex;
+    background-image: var(--background-image);
+    background-position: var(--background-anchor);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+div.gradient {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background-image: linear-gradient(170deg, var(--background-gradient-color), var(--background-gradient-color), rgba(0,0,0,0), rgba(0,0,0,0), rgba(0,0,0,0), rgba(0,0,0,0), var(--background-gradient-color-lower), var(--background-gradient-color-lower));
+}
+div.clock {
+    z-index: 1;
+    display: inline-flex;
+    color: var(--clock-color);
+    padding: var(--clock-padding) 0 0 var(--clock-padding);
+    font-size: var(--clock-size);
+}
+div.ampm {
+    color: var(--clock-color);
+    padding: calc(var(--clock-padding) * 2) 0 0 calc(var(--clock-padding) * 1);
+    font-size: calc(var(--clock-size) / 2);
+    display: grid;
+    align-content: center;
+    height: 2lh;
+}
+div.secs{
+    color: var(--clock-color);
+    padding: calc(var(--clock-padding) * 3.4) 0;
+    font-size: calc(var(--clock-size) / 1.5);
+    display: var(--seconds-display);
+}
+div.calendar{
+    position: absolute;
+    top: auto;
+    left: auto;
+    bottom: 0px;
+    right: 0px;
+    color: var(--clock-color);
+    padding: 0 var(--clock-padding) var(--clock-padding) 0;
+    font-size: var(--clock-size);
+}
+hr {
+    margin: 0px;
+    display:var(--inactive-clock-segment-display);
+}
+.inactive {
+    color: var(--inactive-clock-segment-color);
+    display:var(--inactive-clock-segment-display);
+}
