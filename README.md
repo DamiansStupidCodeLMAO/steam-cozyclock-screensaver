@@ -1,5 +1,7 @@
-# steam cozyclock screensaver
- A cozy, customizable Steam Big Picture screensaver showing the current date and time!
+# steam-cozyclock-screensaver
+ <img width="1920" height="1080" alt="Screenshot of cozyclock as seen in Steam Big Picture" src="https://github.com/user-attachments/assets/0c579432-e778-46c7-a3b2-29ded9addb65" />
+
+## A cozy, customizable Steam Big Picture screensaver showing the current date and time!
  
  All customization options can be found in the styles.css. See the example below:
  ```
