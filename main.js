@@ -4,23 +4,32 @@ function startTime() {
     let h = today.getHours();
     let m = today.getMinutes();
     let s = today.getSeconds();
-    is_pm = (h >= 12) ? true : false; // to be used in a more fancy function not just appended to text, easiest to format this way for that context specifically
-    h = (h % 12) || 12; // https://stackoverflow.com/a/17003244
     m = checkTime(m);
     s = checkTime(s); // we'll still calculate seconds, because i might add em later
     document.getElementById('clock').innerHTML =  h + ":" + m;
     document.getElementById('secs').innerHTML = ":"+s;
-    if (is_pm) {
-        document.getElementById('am').className = 'inactive';
-        document.getElementById('pm').className = '';
+    let preferred_time_format = window.getComputedStyle(document.body).getPropertyValue('--time-format');
+    if (preferred_time_format == "24") {
+        document.getElementById('ampm').className = 'do_not_display';
     } else {
-        document.getElementById('am').className = '';
-        document.getElementById('pm').className = 'inactive';
+        is_pm = (h >= 12) ? true : false; // to be used in a more fancy function not just appended to text, easiest to format this way for that context specifically
+        h = (h % 12) || 12; // https://stackoverflow.com/a/17003244
+        if (is_pm) {
+            document.getElementById('am').className = 'inactive';
+            document.getElementById('pm').className = '';
+        } else {
+            document.getElementById('am').className = '';
+            document.getElementById('pm').className = 'inactive';
+        }
     }
 
     let day = today.getDate();
     let month = today.getMonth();
     let year = today.getFullYear();
+    let shortyear = window.getComputedStyle(document.body).getPropertyValue('--use-shortyear');
+    if (shortyear == "true") {
+        year = year.toString().substring(2);
+    }
 
     let date = []
 

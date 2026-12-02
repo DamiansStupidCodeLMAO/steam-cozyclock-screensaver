@@ -3,7 +3,7 @@
  
  All customization options can be found in the styles.css. See the example below:
  ```
- :root {
+:root {
     /* THESE ARE CHANGEABLE VARIABLES! Have fun :3 */
 
     /* basic customization, images and colors */
@@ -27,10 +27,11 @@
     /* the below are scripting variables, not CSS; they affect how the javascript functions*/
     --date-format: "ymd"; /* what order to display date in, dmy can be put in any order*/
     --date-separator: -; /* custom date separator. - or / are the best options but i wont stop you from puttting Supercalifragilisticexpialidocious in there. */
+    --use-shortyear: true; /* whether to use YY or YYYY, default is false (YYYY) */
     --date-append-zeroes: true; /* whether to append 0 for months and days below 10 */
-    --time-format: "12"; /* 12 or 24 hour clock */
+    --time-format: 24; /* 12 or 24 hour clock. broken values fallback to 12 */
 
- }
+}
  ```
  The default background is a 5 second clip from the video found at https://www.youtube.com/watch?v=FqnAV6tkwzA. 
  This clip is an official Minecraft production, I didn't make it, full credits to Mojang/Microsoft.

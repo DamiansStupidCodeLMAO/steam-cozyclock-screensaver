@@ -22,8 +22,9 @@
     /* the below are scripting variables, not CSS; they affect how the javascript functions*/
     --date-format: "ymd"; /* what order to display date in, dmy can be put in any order*/
     --date-separator: -; /* custom date separator. - or / are the best options but i wont stop you from puttting Supercalifragilisticexpialidocious in there. */
+    --use-shortyear: true; /* whether to use YY or YYYY, default is false (YYYY) */
     --date-append-zeroes: true; /* whether to append 0 for months and days below 10 */
-    --time-format: "12"; /* 12 or 24 hour clock */
+    --time-format: 24; /* 12 or 24 hour clock. broken values fallback to 12 */
 
 }
 
@@ -96,4 +97,7 @@ hr {
 .inactive {
     color: var(--inactive-clock-segment-color);
     display:var(--inactive-clock-segment-display);
+}
+.do_not_display {
+    display: none;
 }
