@@ -24,7 +24,7 @@ function startTime() {
     }
 
     let day = today.getDate();
-    let month = today.getMonth();
+    let month = today.getMonth() + 1;
     let year = today.getFullYear();
     let shortyear = window.getComputedStyle(document.body).getPropertyValue('--use-shortyear');
     if (shortyear == "true") {
