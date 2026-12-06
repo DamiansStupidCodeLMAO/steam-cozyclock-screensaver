@@ -6,11 +6,10 @@ function startTime() {
     let s = today.getSeconds();
     m = checkTime(m);
     s = checkTime(s); // we'll still calculate seconds, because i might add em later
-    document.getElementById('clock').innerHTML =  h + ":" + m;
-    document.getElementById('secs').innerHTML = ":"+s;
     let preferred_time_format = window.getComputedStyle(document.body).getPropertyValue('--time-format');
     if (preferred_time_format == "24") {
         document.getElementById('ampm').className = 'do_not_display';
+        h = checkTime(h);
     } else {
         is_pm = (h >= 12) ? true : false; // to be used in a more fancy function not just appended to text, easiest to format this way for that context specifically
         h = (h % 12) || 12; // https://stackoverflow.com/a/17003244
@@ -22,6 +21,9 @@ function startTime() {
             document.getElementById('pm').className = 'inactive';
         }
     }
+    // set these later, so anything placed in the above if/else applies to the HTML
+    document.getElementById('clock').innerHTML =  h + ":" + m;
+    document.getElementById('secs').innerHTML = ":"+s;
 
     let day = today.getDate();
     let month = today.getMonth() + 1;
