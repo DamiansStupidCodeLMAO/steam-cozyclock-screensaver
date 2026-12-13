@@ -2,6 +2,18 @@
  <img width="1920" height="1080" alt="Screenshot of cozyclock as seen in Steam Big Picture" src="https://github.com/user-attachments/assets/0c579432-e778-46c7-a3b2-29ded9addb65" />
 
 ## A cozy, customizable Steam Big Picture screensaver showing the current date and time!
+
+### Installation
+
+Download the repository as a zip, extract the folder inside (or, alternatively, use `git clone` to get the folder directly) and put it in the following folder:
+
+**Linux** (Includes SteamOS, Bazzite, CachyOS): `~/.steam/root/config/uioverrides/screensavers/`    
+**Windows**: `C:\Program Files (x86)\Steam\config\uioverrides\screensavers\`     
+**MacOS**: `~/Library/Application Support/Steam/config/uioverrides/screensavers/`      
+
+This folder doesn't exist by default, you'll have to make it yourself. Only tested on Linux, 
+
+### Customization
  
  All customization options can be found in the styles.css. See the example below:
  ```
