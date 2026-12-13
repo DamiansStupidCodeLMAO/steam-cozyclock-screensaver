@@ -6,6 +6,7 @@ function startTime() {
     let s = today.getSeconds();
     m = checkTime(m);
     s = checkTime(s); // we'll still calculate seconds, because i might add em later
+    // forgot to edit that comment after i actually implemented the seconds display LOL
     let preferred_time_format = window.getComputedStyle(document.body).getPropertyValue('--time-format');
     if (preferred_time_format == "24") {
         document.getElementById('ampm').className = 'do_not_display';
