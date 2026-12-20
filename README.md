@@ -1,3 +1,6 @@
+> [!NOTE]
+> This project has moved to Codeberg! I still wanna keep this one updated to ensure proper compatibility with Steam in the future, but I'm not using GitHub anymore. You probably won't see this indicator on any other repos, with that in mind.  
+> You can find future updates for it [here!](https://codeberg.org/DamiennesStupidCodeLMAO/steam-cozyclock-screensaver/)
 # steam-cozyclock-screensaver
  <img width="1920" height="1080" alt="Screenshot of cozyclock as seen in Steam Big Picture" src="https://github.com/user-attachments/assets/0c579432-e778-46c7-a3b2-29ded9addb65" />
 
